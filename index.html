@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-palette="first-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Daily Gratitude</title>
+<meta name="theme-color" content="#FFF6EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gratitude">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <div id="sky" aria-hidden="true"><div id="sun"></div><div id="ground"></div></div>
+
+  <p id="install" class="note" hidden>Before your first entry, tap Share, then Add to Home Screen, and open the app from there. Entries made in Safari don't carry across.</p>
+
+  <form id="write" hidden novalidate>
+    <h1 id="greeting"></h1>
+    <p class="sub">Three things you're grateful for</p>
+    <ol>
+      <li><textarea id="i0" rows="1" maxlength="500" enterkeyhint="next" aria-label="First thing you're grateful for" aria-describedby="n0"></textarea><p class="nudge" id="n0" aria-live="polite"></p></li>
+      <li><textarea id="i1" rows="1" maxlength="500" enterkeyhint="next" aria-label="Second thing you're grateful for" aria-describedby="n1"></textarea><p class="nudge" id="n1" aria-live="polite"></p></li>
+      <li><textarea id="i2" rows="1" maxlength="500" enterkeyhint="next" aria-label="Third thing you're grateful for" aria-describedby="n2"></textarea><p class="nudge" id="n2" aria-live="polite"></p></li>
+    </ol>
+    <button type="button" class="quiet" id="idea">Need an idea?</button>
+    <p id="prompt" aria-live="polite"></p>
+    <label for="intention" class="sub">Today I intend to</label>
+    <textarea id="intention" rows="1" maxlength="500" enterkeyhint="done"></textarea>
+    <p id="error" role="alert"></p>
+    <button class="main" id="save">Start my day</button>
+    <button type="button" class="quiet" id="cancel" hidden>Cancel</button>
+  </form>
+
+  <section id="done" hidden>
+    <h1 id="streak" tabindex="-1"></h1>
+    <p class="sub" id="next"></p>
+    <div class="card" id="intentCard"><h2>Today I intend to</h2><p id="intentText"></p></div>
+    <div class="card"><h2 id="pastTitle"></h2><ul id="pastItems"></ul></div>
+    <p class="note" id="backupNudge" hidden>It's time to save a backup. <button type="button" class="link" id="goBackup">Open Settings</button></p>
+    <p class="sub" id="totals"></p>
+    <button type="button" class="quiet" id="edit">Edit today's entry</button>
+  </section>
+
+  <button type="button" class="quiet" id="openSettings">Settings</button>
+</main>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <h1 id="setTitle">Settings</h1>
+  <fieldset id="palettes">
+    <legend class="sub">Palette</legend>
+    <label data-palette="first-light"><input type="radio" name="palette" value="first-light"><i></i>First light</label>
+    <label data-palette="fresh-start"><input type="radio" name="palette" value="fresh-start"><i></i>Fresh start</label>
+    <label data-palette="open-sky"><input type="radio" name="palette" value="open-sky"><i></i>Open sky</label>
+  </fieldset>
+  <p class="small">Light or dark follows your iPhone.</p>
+  <h2>Backup</h2>
+  <p class="small">Your entries are only on this phone. Deleting the app deletes them. Save a backup to Files, in iCloud Drive. Backups aren't encrypted.</p>
+  <p class="small" id="lastBackup"></p>
+  <button type="button" class="main" id="backup">Save a backup</button>
+  <button type="button" class="quiet" id="restore">Restore from a backup</button>
+  <input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup file">
+  <p class="small" id="backupMsg" aria-live="polite"></p>
+  <button type="button" class="quiet" id="closeSettings">Done</button>
+</dialog>
+</body>
+</html>
